@@ -1,347 +1,494 @@
-/* CONFIGURAÇÃO GERAL */
+/* ==========================================================
+   ZIPPHONE — folha de estilos
+   Baseada no protótipo do Figma (fundo branco, rodapé preto,
+   azul-índigo nos botões, títulos em serifa pesada)
+   ========================================================== */
+
+:root {
+    --azul-logo: #1414ff;
+    --azul-botao: #5560e6;
+    --azul-botao-hover: #3f49c9;
+    --azul-borda: #1a5cff;
+    --preto: #000;
+    --texto: #111;
+    --painel: #fff;
+    --cartao: #f5f5f7;
+
+    --fonte-titulo: "Rozha One", Georgia, serif;
+    --fonte-corpo: "Inter", Arial, sans-serif;
+    --fonte-condensada: "Archivo Narrow", "Arial Narrow", sans-serif;
+    --fonte-serifa: "Lora", Georgia, serif;
+
+    --margem-lateral: 6.5%;
+}
+
+/* ---------- BASE ---------- */
 * {
-    margin: 1;
+    margin: 0;
     padding: 0;
-   
+    box-sizing: border-box;
 }
 
 body {
-    font-family: Arial, sans-serif,;
-    background: #f5f5f5;
-    color: #222;
+    font-family: var(--fonte-corpo);
+    background: #fff;
+    color: var(--texto);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-/* CABEÇALHO */
+main {
+    flex: 1;
+    padding: 0 var(--margem-lateral) 60px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible + span {
+    outline: 3px solid var(--azul-borda);
+    outline-offset: 3px;
+}
+
+/* ---------- CABEÇALHO ---------- */
 header {
     height: 100px;
-    padding: 0 7%;
-    margin: 0;
+    padding: 0 var(--margem-lateral);
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-main {
-    margin: 0;
-    padding: 20px 7%;
-}
-header h1 {
+.logo {
+    font-family: var(--fonte-titulo);
     font-size: 30px;
-    color: #252936;
+    color: var(--preto);
+    text-decoration: none;
+    letter-spacing: -0.5px;
 }
 
-header h1 .azul {
-    color: blue !important;
+.logo .azul {
+    color: var(--azul-logo);
 }
 
 nav {
     display: flex;
-    gap: 25px;
+    align-items: center;
+    gap: 18px;
 }
 
 nav a {
-    color: #222;
+    color: var(--texto);
     text-decoration: none;
-    font-size: 15px;
-    padding: 12px 20px;
-    border-radius: 8px;
-    transition: 0.3s;
+    font-size: 14px;
+    padding: 9px 26px;
+    border: 2px solid transparent;
+    border-radius: 6px;
 }
 
 nav a:hover {
-    background: #102b50;
-    color: white;
+    text-decoration: underline;
 }
 
-/* CONTEÚDO PRINCIPAL */
-main {
-    margin: 0;
-    padding: 30px 7%;
+/* link da página atual: pílula preta com borda azul */
+nav a.ativo {
+    background: var(--preto);
+    color: #fff;
+    border-color: var(--azul-borda);
 }
 
-main section:first-child {
-    margin-top: 0;
-    padding-top: 20px;
+nav a.ativo:hover {
+    text-decoration: none;
 }
 
-h2 {
-    font-size: 30px;
-    margin-bottom: 20px;
+/* ---------- BOTÕES ---------- */
+.botao {
+    display: inline-block;
+    font-family: var(--fonte-corpo);
+    font-size: 15px;
+    text-decoration: none;
+    text-align: center;
+    padding: 12px 26px;
+    border-radius: 6px;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s;
 }
 
-h3 {
-    margin-bottom: 15px;
+.botao-primario {
+    background: var(--azul-botao);
+    color: #fff;
 }
 
-p {
-    line-height: 1.6;
-    margin-bottom: 15px;
+.botao-primario:hover {
+    background: var(--azul-botao-hover);
 }
 
-/* PÁGINA INICIAL - DESTAQUE */
-main > section:first-child {
+.botao-contorno {
+    background: #fff;
+    color: var(--texto);
+    border-color: var(--preto);
+}
+
+.botao-contorno:hover {
+    background: var(--preto);
+    color: #fff;
+}
+
+/* ---------- HERO (página inicial) ---------- */
+.hero {
     display: grid;
     grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    min-height: 510px;
+}
+
+.hero-texto {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 0;
+}
+
+.hero-texto h1 {
+    font-family: var(--fonte-titulo);
+    font-weight: 400;
+    font-size: clamp(40px, 5vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -1px;
+    margin-bottom: 36px;
+}
+
+.hero-texto p {
+    font-size: 15px;
+    line-height: 1.55;
+    max-width: 420px;
+}
+
+.hero-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+    margin-top: 100px;
+}
+
+.hero-imagem {
+    background: var(--painel);
+    display: flex;
     align-items: center;
-    gap: 20px 50px;
-    padding: 40px 0;
+    justify-content: center;
+    padding: 30px;
 }
 
-main > section:first-child h2 {
-    grid-column: 1;
-    font-size: 16px;
-    color: #2446a8;
-    margin-bottom: 0;
-}
-
-main > section:first-child h3 {
-    grid-column: 1;
-    font-size: 48px;
-    line-height: 1.2;
-    color: #252525;
-}
-
-main > section:first-child p {
-    grid-column: 1;
-}
-
-main > section:first-child img {
-    grid-column: 2;
-    grid-row: 1 / 7;
+.hero-imagem img {
     width: 100%;
-    max-width: 430px;
-    height: auto;
-    justify-self: center;
-    border-radius: 15px;
+    max-width: 330px;
+    max-height: 430px;
     object-fit: contain;
 }
 
-main > section:first-child a {
-    display: inline-block;
-    background: #2446a8;
-    color: white;
-    padding: 14px 30px;
-    border-radius: 9px;
-    text-decoration: none;
-    transition: 0.3s;
+/* ---------- TÍTULOS DE SEÇÃO ---------- */
+.secao {
+    padding-top: 70px;
 }
 
-main > section:first-child a:hover {
-    background: #102b50;
+.secao h2,
+.titulo-pagina {
+    font-family: var(--fonte-titulo);
+    font-weight: 400;
+    font-size: clamp(30px, 4vw, 40px);
+    letter-spacing: -0.5px;
+    margin-bottom: 12px;
 }
 
-/* BOTÕES E LINKS */
-a {
-    transition: 0.3s;
-}
-
-/* NOSSOS CELULARES */
-main > section:nth-of-type(2) {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-    margin-top: 60px;
-}
-
-main > section:nth-of-type(2) h2 {
-    grid-column: 1 / -1;
-}
-
-article {
-    background: white;
-    padding: 25px;
-    border-radius: 12px;
-    text-align: center;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
-}
-
-article img {
-    width: 100%;
-    max-width: 180px;
-    height: 190px;
-    object-fit: contain;
-    margin-bottom: 15px;
-}
-
-article h3 {
-    font-size: 20px;
-}
-
-article p {
-    font-weight: bold;
-    color: #2446a8;
-}
-
-article a {
-    display: inline-block;
-    background: #2446a8;
-    color: white;
-    padding: 10px 20px;
-    border-radius: 7px;
-    text-decoration: none;
-}
-
-article a:hover {
-    background: #102b50;
-}
-
-/* BOTÃO VER TODOS */
-main > section:nth-of-type(2) > p {
-    grid-column: 1 / -1;
-    text-align: center;
-}
-
-main > section:nth-of-type(2) > p a {
-    color: #2446a8;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-/* PÁGINA DE CELULARES */
-main > h2 {
-    font-size: 35px;
-    color: #222;
-}
-
-main > h2 + p {
+.subtitulo {
+    font-size: 15px;
+    line-height: 1.6;
     margin-bottom: 35px;
 }
 
-/* PÁGINA DE DETALHES */
-main > section:has(input[type="radio"]) {
+/* ---------- LISTA DE CELULARES ---------- */
+.grade {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    align-items: center;
-    background: white;
-    padding: 35px;
-    border-radius: 12px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 30px;
 }
 
-main > section:has(input[type="radio"]) img {
-    width: 100%;
-    max-width: 400px;
-    grid-column: 1;
-    grid-row: 1 / 10;
+.cartao {
+    background: var(--cartao);
+    border-radius: 12px;
+    padding: 28px 24px;
+    text-align: center;
+}
+
+.cartao .foto {
+    background: var(--painel);
+    border-radius: 8px;
+    height: 220px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.cartao img {
+    max-width: 75%;
+    max-height: 190px;
     object-fit: contain;
 }
 
-main > section:has(input[type="radio"]) h2,
-main > section:has(input[type="radio"]) h3,
-main > section:has(input[type="radio"]) p,
-main > section:has(input[type="radio"]) label {
-    grid-column: 2;
+.cartao h3 {
+    font-family: var(--fonte-titulo);
+    font-weight: 400;
+    font-size: 22px;
+    margin-bottom: 6px;
 }
 
-main > section:has(input[type="radio"]) label {
-    display: inline-block;
-    margin: 5px;
+.cartao .preco {
+    font-weight: 600;
+    margin-bottom: 18px;
 }
 
-input[type="radio"] {
-    accent-color: #2446a8;
-}
-
-button {
-    background: #2446a8;
-    color: white;
-    border: none;
-    padding: 13px 25px;
-    border-radius: 8px;
-    cursor: pointer;
-    font-size: 15px;
-}
-
-button:hover {
-    background: #102b50;
-}
-
-/* DESCRIÇÃO DO PRODUTO */
-main > section:last-child {
+.centralizado {
+    text-align: center;
     margin-top: 40px;
-    padding: 25px;
-    background: white;
+}
+
+/* ---------- PÁGINA DE DETALHES ---------- */
+.voltar {
+    display: inline-block;
+    margin: 10px 0 25px;
+    color: var(--texto);
+    font-size: 14px;
+}
+
+.produto {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.produto .foto {
+    background: var(--painel);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    min-height: 460px;
+}
+
+.produto .foto img {
+    width: 100%;
+    max-width: 330px;
+    max-height: 400px;
+    object-fit: contain;
+}
+
+.produto h1 {
+    font-family: var(--fonte-titulo);
+    font-weight: 400;
+    font-size: clamp(32px, 4vw, 44px);
+    margin-bottom: 10px;
+}
+
+.estrelas {
+    letter-spacing: 3px;
+    margin-bottom: 14px;
+}
+
+.produto .preco-grande {
+    font-size: 26px;
+    font-weight: 700;
+}
+
+.produto .parcelas {
+    font-size: 14px;
+    margin: 4px 0 26px;
+}
+
+.produto h3 {
+    font-family: var(--fonte-condensada);
+    font-size: 15px;
+    margin: 18px 0 10px;
+}
+
+.opcoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* opções de cor e armazenamento como botões selecionáveis */
+.opcoes label {
+    position: relative;
+    cursor: pointer;
+}
+
+.opcoes input {
+    position: absolute;
+    opacity: 0;
+    inset: 0;
+}
+
+.opcoes span {
+    display: inline-block;
+    padding: 9px 22px;
+    border: 1px solid var(--preto);
+    border-radius: 6px;
+    font-size: 14px;
+    background: #fff;
+}
+
+.opcoes input:checked + span {
+    background: var(--preto);
+    color: #fff;
+    border-color: var(--azul-borda);
+    box-shadow: 0 0 0 1px var(--azul-borda);
+}
+
+.produto .botao {
+    margin-top: 30px;
+}
+
+.descricao {
+    margin-top: 50px;
+    padding: 30px;
+    background: var(--cartao);
     border-radius: 12px;
 }
 
-/* RODAPÉ */
+.descricao h2 {
+    font-family: var(--fonte-titulo);
+    font-weight: 400;
+    font-size: 26px;
+    margin-bottom: 14px;
+}
+
+.descricao p {
+    line-height: 1.6;
+    margin-bottom: 10px;
+    max-width: 70ch;
+}
+
+/* ---------- RODAPÉ ---------- */
 footer {
-    background: #101b2b;
-    color: white;
-    padding: 30px 10%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 25px;
+    background: var(--preto);
+    color: #fff;
+    padding: 28px var(--margem-lateral);
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr 1fr 1fr;
+    gap: 30px;
+    align-items: start;
+}
+
+.rodape-marca strong {
+    display: block;
+    font-family: var(--fonte-condensada);
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.rodape-marca span {
+    font-family: var(--fonte-serifa);
     font-size: 13px;
 }
 
-footer p {
-    margin-bottom: 5px;
+footer h4 {
+    font-family: var(--fonte-condensada);
+    font-size: 13px;
+    margin-bottom: 10px;
 }
 
-/* RESPONSIVIDADE */
-@media (max-width: 768px) {
+footer ul {
+    list-style: none;
+}
 
+footer li {
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+footer a {
+    color: #fff;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+.redes {
+    display: flex;
+    gap: 14px;
+}
+
+.redes a {
+    width: 26px;
+    height: 26px;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.redes svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: #fff;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.copyright {
+    font-size: 10px;
+    align-self: end;
+    font-family: var(--fonte-condensada);
+}
+
+/* ---------- RESPONSIVO ---------- */
+@media (max-width: 900px) {
     header {
         flex-direction: column;
-        gap: 20px;
-        padding: 25px 5%;
-    }
-
-    nav {
-        flex-wrap: wrap;
         justify-content: center;
-        gap: 5px;
+        gap: 12px;
+        height: auto;
+        padding: 22px var(--margem-lateral);
     }
 
-    main {
-        width: 90%;
-    }
-
-    main > section:first-child {
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
-
-    main > section:first-child img {
-        grid-column: 1;
-        grid-row: auto;
-        max-width: 300px;
-    }
-
-    main > section:first-child h2,
-    main > section:first-child h3,
-    main > section:first-child p {
-        grid-column: 1;
-    }
-
-    main > section:first-child h3 {
-        font-size: 36px;
-    }
-
-    main > section:nth-of-type(2) {
+    .hero,
+    .produto {
         grid-template-columns: 1fr;
     }
 
-    main > section:has(input[type="radio"]) {
-        grid-template-columns: 1fr;
+    .hero-botoes {
+        margin-top: 40px;
     }
 
-    main > section:has(input[type="radio"]) img {
-        grid-column: 1;
-        grid-row: auto;
-    }
-
-    main > section:has(input[type="radio"]) h2,
-    main > section:has(input[type="radio"]) h3,
-    main > section:has(input[type="radio"]) p,
-    main > section:has(input[type="radio"]) label {
-        grid-column: 1;
+    .grade {
+        grid-template-columns: 1fr 1fr;
     }
 
     footer {
-        flex-direction: column;
-        text-align: center;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .rodape-marca,
+    .copyright {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 560px) {
+    .grade {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        grid-template-columns: 1fr;
     }
 }
